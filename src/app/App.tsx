@@ -1,20 +1,14 @@
-﻿import {useState,useEffect,useRef} from 'react'
-import {createRoot} from 'react-dom/client'
-import {Terminal,Folder,MessageSquare,Maximize,Minimize,Clock,CornerDownLeft} from 'lucide-react'
-import '@fontsource/jetbrains-mono/latin-400.css'
-import '@fontsource/space-grotesk/latin-700.css'
-import './style.css'
-import Knot from './Knot'
-import BlocksDialog from './GameDialog'
-import SnakeDialog from './SnakeDialog'
-import {profile} from './profile'
-import {commands,pages,resolveCommand,englishProfile,type Page} from './languages'
-function Time({locale}:{locale:string}){
-  const [now,set]=useState(new Date())
-  useEffect(()=>{const id=setInterval(()=>set(new Date()),1000);return ()=>clearInterval(id)},[])
-  return <time><Clock size={14}/>{now.toLocaleTimeString(locale)}</time>
-}
-function App(){
+import {useState,useEffect,useRef} from 'react'
+import {Terminal,Folder,MessageSquare,Maximize,Minimize,CornerDownLeft} from 'lucide-react'
+import Knot from '../components/Knot'
+import Time from '../components/Time'
+import BlocksDialog from '../games/blocks/BlocksDialog'
+import SnakeDialog from '../games/snake/SnakeDialog'
+import {profile} from '../content/profile'
+import {englishProfile} from '../content/englishProfile'
+import {commands,pages,resolveCommand,type Page} from '../terminal/commands'
+
+export default function App(){
   const [page,setPage]=useState<Page>('inicio')
   const [en,setEnglish]=useState(()=>{
     try{return localStorage.getItem('portfolio.language')!=='pt-BR'}catch{return true}
@@ -123,4 +117,3 @@ function App(){
     </main>
   </div>
 }
-createRoot(document.getElementById('root')!).render(<App/>)

@@ -1,6 +1,6 @@
-﻿import {test} from 'node:test'
+import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {start,move,display,shapes,width,height} from './blocks.ts'
+import {start,move,display,shapes,width,height} from '../../src/games/blocks/blocks.ts'
 
 const bar={cells:shapes[0],id:0,x:0,y:0}
 test('walls, rotation and landing preview',()=>{

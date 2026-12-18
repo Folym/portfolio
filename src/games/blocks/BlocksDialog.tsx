@@ -1,7 +1,7 @@
-﻿import {useEffect,useRef,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,ArrowDown,RotateCw,ChevronsDown,X} from 'lucide-react'
 import {start,move,display,type Move} from './blocks'
-import './game.css'
+
 
 const keys:Record<string,Move>={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'rotate',' ':'drop'}
 const buttons=[
@@ -9,7 +9,7 @@ const buttons=[
   ['down',ArrowDown,'Move down','Descer'],['right',ArrowRight,'Move right','Direita'],
   ['drop',ChevronsDown,'Hard drop','Soltar']
 ] as const
-export default function GameDialog({en,close}:{en:boolean,close:()=>void}){
+export default function BlocksDialog({en,close}:{en:boolean,close:()=>void}){
   const dialog=useRef<HTMLDialogElement>(null)
   const [game,setGame]=useState(start)
   const [paused,pause]=useState(false)

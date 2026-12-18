@@ -34,11 +34,18 @@ npm run dev
 
 Run `npm run build` to type-check the project and generate the static site in `dist/`. Use `npm run preview` to serve that build locally.
 
-## Implementation
+## Project structure
 
-- React and TypeScript handle navigation, the command history, and language selection.
-- Vite bundles the app, local fonts, and Lucide icons.
-- [Knot.tsx](./Knot.tsx) draws a trefoil knot using an SVG mesh.
-- [profile.ts](./profile.ts) and [languages.ts](./languages.ts) contain the portfolio content and command translations.
+| Directory | Purpose |
+| --- | --- |
+| [src/app](./src/app) | React application, navigation state and language selection |
+| [src/components](./src/components) | Clock and SVG trefoil knot |
+| [src/content](./src/content) | Portuguese profile, shared contact details and English copy |
+| [src/terminal](./src/terminal) | Commands, aliases and page labels |
+| [src/games](./src/games) | One folder per game with separate rules and React dialogs |
+| [src/styles](./src/styles) | Global theme and responsive layout |
+| [tests](./tests) | Game logic and bilingual command tests |
+
+Run `npm test` to execute the test suite with Node.js. Keep new features in their own directories under `src/` and mirror the feature names under `tests/`.
 
 This repository contains the portfolio itself. Professional projects are described at a high level, with no client source code included.

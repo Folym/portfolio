@@ -1,6 +1,6 @@
-﻿import {test} from 'node:test'
+import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {side,newSnake,steer,tick,grid} from './snake.ts'
+import {side,newSnake,steer,tick,grid} from '../../src/games/snake/snake.ts'
 
 test('wait for input, block reversals and queue turns',()=>{
   const s=newSnake()
