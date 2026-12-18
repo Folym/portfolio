@@ -5,6 +5,7 @@ import '@fontsource/jetbrains-mono/latin-400.css'
 import '@fontsource/space-grotesk/latin-700.css'
 import './style.css'
 import Knot from './Knot'
+import GameDialog from './GameDialog'
 import {profile} from './profile'
 import {commands,pages,resolveCommand,englishProfile,type Page} from './languages'
 function Time({locale}:{locale:string}){
@@ -25,6 +26,7 @@ function App(){
     document.title=p.name+' | '+(en?'Portfolio':'Portfólio')
     try{localStorage.setItem('portfolio.language',locale)}catch{/* Storage disabled */}
   },[locale,en,p.name])
+  const [playing,play]=useState(false)
   const [large,expand]=useState(false)
   const [error,warn]=useState(false)
   const input=useRef<HTMLInputElement>(null)
@@ -34,6 +36,13 @@ function App(){
   function run(raw:string){
     const cmd=raw.trim().toLowerCase().replace(/^\//,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     if(!cmd){input.current?.focus();return}
+    if(cmd==='tetris'){
+      input.current!.value=''
+      index.current=history.current.length
+      warn(false)
+      play(true)
+      return
+    }
     history.current.push(cmd)
     index.current=history.current.length
     input.current!.value=''
@@ -43,6 +52,7 @@ function App(){
   }
   const home=page==='inicio'
   return <div className={large?'shell large':'shell'}>
+    {playing&&<GameDialog en={en} close={()=>{play(false);requestAnimationFrame(()=>input.current?.focus())}}/>}
     <header><button className="brand" onClick={()=>run(command('inicio'))}><Terminal size={29} strokeWidth={3}/>{user}<span>.dev</span></button>
       <div className="status"><b/>{en?'System online':'Sistema online'}</div><Time locale={locale}/>
       <div className="language" role="group" aria-label={en?'Language':'Idioma'}>

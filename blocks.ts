@@ -1,0 +1,65 @@
+﻿export const width=9, height=15
+const shapes=[
+  ['111'],['11','10'],['010','111','010'],['101','111'],
+  ['100','100','111'],['110','011','001'],['11','11','10'],['11'],['1111']
+]
+export type Piece={cells:string[],x:number,y:number,id:number}
+export type Game={board:number[][],active:Piece,next:Piece,score:number,lines:number,combo:number,over:boolean}
+export type Move='left'|'right'|'rotate'|'down'|'drop'
+function spawn():Piece {
+  const id=Math.floor(Math.random()*shapes.length)
+  const cells=shapes[id]
+  return {cells,id,x:Math.floor((width-cells[0].length)/2),y:0}
+}
+const row=()=>Array<number>(width).fill(0)
+export function start():Game{
+  return {board:Array.from({length:height},row),active:spawn(),next:spawn(),score:0,lines:0,combo:0,over:false}
+}
+function points(piece:Piece){
+  return piece.cells.flatMap((line,y)=>[...line].flatMap((bit,x)=>bit==='1'?[[piece.x+x,piece.y+y]]:[]))
+}
+function fits(board:number[][],piece:Piece){
+  return points(piece).every(([x,y])=>board[y]?.[x]===0)
+}
+function paint(board:number[][],piece:Piece,value:number){
+  for(const [x,y] of points(piece)) board[y][x]=value
+}
+function landing(game:Game){
+  const p={...game.active}
+  while(fits(game.board,{...p,y:p.y+1})) p.y++
+  return p
+}
+export function display(game:Game){
+  const board=game.board.map(line=>line.slice())
+  if(!game.over){
+    paint(board,landing(game),-1)
+    paint(board,game.active,game.active.id+1)
+  }
+  return board
+}
+export function move(game:Game,action:Move):Game{
+  if(game.over) return game
+  const {active:p,board,next}=game
+  if(action==='rotate'){
+    const cells=[...p.cells[0]].map((_,x)=>p.cells.map(line=>line[x]).reverse().join(''))
+    for(const dx of [0,-1,1,-2,2,-3]){
+      const active={...p,cells,x:p.x+dx}
+      if(fits(board,active)) return {...game,active}
+    }
+    return game
+  }
+  if(action==='left'||action==='right'){
+    const active={...p,x:p.x+(action==='left'?-1:1)}
+    return fits(board,active)?{...game,active}:game
+  }
+  const lower={...p,y:p.y+1}
+  if(action==='down'&&fits(board,lower)) return {...game,active:lower}
+  const settled=board.map(line=>line.slice())
+  paint(settled,landing(game),p.id+1)
+  const remaining=settled.filter(line=>line.includes(0))
+  const cleared=height-remaining.length
+  const combo=cleared?game.combo+1:0
+  const updated=[...Array.from({length:cleared},row),...remaining]
+  return {board:updated,active:next,next:spawn(),combo,over:!fits(updated,next),
+    score:game.score+100*cleared*cleared*combo,lines:game.lines+cleared}
+}
