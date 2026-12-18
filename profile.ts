@@ -15,7 +15,7 @@ export const profile = {
   },
   linkedin:'https://www.linkedin.com/in/heitor-folim',
   github:'https://github.com/Folym',
-  whatsapp:'+55 18 997214543',
+  instagram:'htr_folim',
   email:'folim.heitor@gmail.com',
   jobs:[
     ['DecTechnology','Trabalho no frontend e no backend de aplicações de saúde, comércio eletrônico e análise de marketing. Também ajusto os fluxos de atendimento do Smartinho para a Dr. Smart.','Remoto'],

@@ -81,7 +81,7 @@ function App(){
             <div><span>Email: </span><a href={`mailto:${p.email}`}>{p.email}</a></div>
             <div><span>LinkedIn: </span><a href={p.linkedin} target="_blank" rel="noopener noreferrer">{p.linkedin}</a></div>
             <div><span>GitHub: </span><a href={p.github} target="_blank" rel="noopener noreferrer">{p.github}</a></div>
-            <div><span>WhatsApp: </span><a href={`https://wa.me/${p.whatsapp.replace(/\D/g,'')}`} target="_blank" rel="noopener noreferrer">{p.whatsapp}</a></div>
+            <div><span>Instagram: </span><a href={`https://www.instagram.com/${p.instagram}/`} target="_blank" rel="noopener noreferrer">@{p.instagram}</a></div>
           </div>}
           {page==='help'&&<p>{en?'Type a command and press Enter, or click a shortcut. Use ↑ and ↓ to browse your history. Type home to return to the introduction.':'Digite um dos comandos abaixo e pressione Enter ou clique no atalho. Use ↑ e ↓ para percorrer o histórico. Digite inicio para voltar à apresentação.'}</p>}</>}
           <div className="actions">
