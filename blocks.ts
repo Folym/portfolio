@@ -1,7 +1,12 @@
 ﻿export const width=9, height=15
-const shapes=[
-  ['111'],['11','10'],['010','111','010'],['101','111'],
-  ['100','100','111'],['110','011','001'],['11','11','10'],['11'],['1111']
+export const shapes=[
+  ['1111'],       // I
+  ['11','11'],    // O
+  ['010','111'],  // T
+  ['011','110'],  // S
+  ['110','011'],  // Z
+  ['100','111'],  // J
+  ['001','111']   // L
 ]
 export type Piece={cells:string[],x:number,y:number,id:number}
 export type Game={board:number[][],active:Piece,next:Piece,score:number,lines:number,combo:number,over:boolean}
