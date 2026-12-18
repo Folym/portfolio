@@ -18,7 +18,7 @@ export function resolveCommand(cmd:string){
   return commands.find(key=>key===cmd || pages[key][0]===cmd)
 }
 
-const thesis = 'For my undergraduate thesis at Unoeste, I investigated how machine learning can detect abnormalities in knee X-rays.'
+const thesis = 'For my undergraduate thesis at Unoeste, I used computer vision and machine learning to detect abnormalities in knee X-rays.'
 export const englishProfile = {
   ...profile,
   role:'Software Engineer',

@@ -1,4 +1,4 @@
-﻿const thesis = 'No meu TCC na Unoeste, investiguei como detectar irregularidades em radiografias do joelho com aprendizado de máquina.'
+﻿const thesis = 'No meu TCC na Unoeste, usei técnicas de visão computacional e aprendizado de máquina para detectar irregularidades em radiografias do joelho.'
 
 export const profile = {
   name:'Heitor Folim',
