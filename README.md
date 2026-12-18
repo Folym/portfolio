@@ -1,5 +1,7 @@
 # Heitor Folim | Software Engineer
 
+[View the live portfolio](https://heitor-folim.vercel.app)
+
 My personal portfolio covers full-stack web development, language models, retrieval-augmented generation (RAG), and workflow automation. It includes selected work at DecTechnology, a public service assistant, and my undergraduate research on knee X-rays.
 
 ## Explore the terminal
