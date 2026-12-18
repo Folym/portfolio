@@ -18,15 +18,15 @@ export const profile = {
   instagram:'htr_folim',
   email:'folim.heitor@gmail.com',
   jobs:[
-    ['DecTechnology','Trabalho no frontend e no backend de aplicações de saúde, comércio eletrônico e análise de marketing. Também ajusto os fluxos de atendimento do Smartinho para a Dr. Smart.','Remoto'],
+    ['DecTechnology','Trabalho no frontend e no backend de aplicações de saúde, comércio eletrônico e análise de marketing. Também ajusto os fluxos de atendimento do Smartinho para a Dr Smart.','Remoto'],
     ['Analista de Dados de Marketing · Funada','Automatizei a extração e a organização de dados em planilhas, acompanhei equipes de vendas em rota e gerenciei propostas de patrocínio.','Presencial'],
     ['Estagiário em Desenvolvimento de Software','Na Prefeitura Municipal de Presidente Prudente, ajustei modelos de linguagem, automatizei a preparação de dados e desenvolvi interfaces responsivas.','Remoto']
   ],
   decProjects:[
-    ['Smartinho · Dr. Smart','O Smartinho é um modelo de linguagem voltado ao atendimento ao cliente da Dr. Smart. No n8n, modifico o código que conduz os fluxos de atendimento. No Datacrazy, ajusto as automações das conversas.','LLM · n8n · Datacrazy'],
+    ['Smartinho · Dr Smart','O Smartinho é um modelo de linguagem voltado ao atendimento ao cliente da Dr Smart. No n8n, modifico o código que conduz os fluxos de atendimento. No Datacrazy, ajusto as automações das conversas.','LLM · n8n · Datacrazy'],
     ['Central de Regulação','Adaptei a API e a interface de monitoramento para incluir a equipe de chefia de enfermagem e filtrar os profissionais disponíveis por grupo.','React · TypeScript · Java · Spring Boot'],
-    ['E-commerce Dr. Smart Saúde','Criei telas para gerenciar produtos avulsos e acompanhar pedidos. No backend, implementei a recuperação de senha por código enviado por e-mail.','Next.js · TypeScript · Java · Spring Boot'],
-    ['Portal Dr. Smart Saúde','Ajustei a renovação da sessão dos assinantes para manter o acesso sincronizado entre várias abas do navegador.','Next.js · React · TypeScript'],
+    ['E-commerce Dr Smart','Criei telas para gerenciar produtos avulsos e acompanhar pedidos. No backend, implementei a recuperação de senha por código enviado por e-mail.','Next.js · TypeScript · Java · Spring Boot'],
+    ['Portal Dr Smart','Ajustei a renovação da sessão dos assinantes para manter o acesso sincronizado entre várias abas do navegador.','Next.js · React · TypeScript'],
     ['Marketing Analytics','Implementei a reprodução de vídeos na prévia das publicações. Também ajustei os filtros de período e separei os links salvos por usuário e empresa.','React · TypeScript'],
     ['Banco Central · Dados de beneficiários','Implementei a exportação de resultados de buscas por nome em arquivos CSV a partir de uma base Oracle.','Java · Spring Boot · Oracle'],
   ],
