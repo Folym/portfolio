@@ -1,8 +1,9 @@
-import {useState,useEffect,useRef} from 'react'
+﻿import {useState,useEffect,useRef} from 'react'
 import {Terminal,Folder,MessageSquare,Maximize,Minimize,CornerDownLeft} from 'lucide-react'
 import Knot from '../components/Knot'
 import Time from '../components/Time'
 import BlocksDialog from '../games/blocks/BlocksDialog'
+import DinoDialog from '../games/dino/DinoDialog'
 import SnakeDialog from '../games/snake/SnakeDialog'
 import {profile} from '../content/profile'
 import {englishProfile} from '../content/englishProfile'
@@ -21,8 +22,8 @@ export default function App(){
     document.title=p.name+' | '+(en?'Portfolio':'Portfólio')
     try{localStorage.setItem('portfolio.language',locale)}catch{/* Storage disabled */}
   },[locale,en,p.name])
-  const [playing,play]=useState<'tetris'|'snake'|null>(null)
-  const GameDialog=playing==='snake'?SnakeDialog:BlocksDialog
+  const [playing,play]=useState<'tetris'|'snake'|'dino'|null>(null)
+  const GameDialog=playing==='dino'?DinoDialog:playing==='snake'?SnakeDialog:BlocksDialog
   const [large,expand]=useState(false)
   const [error,warn]=useState(false)
   const input=useRef<HTMLInputElement>(null)
@@ -32,7 +33,7 @@ export default function App(){
   function run(raw:string){
     const cmd=raw.trim().toLowerCase().replace(/^\//,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     if(!cmd){input.current?.focus();return}
-    if(cmd==='tetris'||cmd==='snake'){
+    if(cmd==='tetris'||cmd==='snake'||cmd==='dino'){
       input.current!.value=''
       index.current=history.current.length
       warn(false)

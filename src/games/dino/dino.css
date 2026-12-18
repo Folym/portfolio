@@ -1,0 +1,8 @@
+﻿.dino{width:min(94vw,840px)}
+.dinoScore{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:10px}
+.dinoScore div:nth-child(2){color:#77fff1}
+.canyon{position:relative;display:block;width:100%;overflow:hidden;border-radius:8px;touch-action:manipulation}
+.canyon svg{display:block;width:100%}
+.canyon span{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#100e16ed;border:1px solid #e77933;padding:9px 15px;border-radius:6px;font-size:clamp(11px,2vw,16px);white-space:nowrap;color:#ffce95}
+.dino .pad button:first-child{background:var(--o);color:#100d0b}
+@media(max-height:500px){.dino{width:min(94vw,135dvh)}.dino .hints{display:none}}

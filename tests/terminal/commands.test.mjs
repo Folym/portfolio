@@ -1,4 +1,4 @@
-import {test} from 'node:test'
+﻿import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {commands,pages,resolveCommand} from '../../src/terminal/commands.ts'
 
@@ -16,5 +16,5 @@ test('terminal supports aliases and rejects unknown commands',()=>{
 })
 
 test('game commands stay outside the visible navigation',()=>{
-  for(const key of ['snake','tetris']) assert.equal(resolveCommand(key),undefined)
+  for(const key of ['snake','tetris','dino']) assert.equal(resolveCommand(key),undefined)
 })
