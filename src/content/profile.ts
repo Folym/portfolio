@@ -1,4 +1,4 @@
-﻿const thesis = 'No meu TCC na Unoeste, usei técnicas de visão computacional e aprendizado de máquina para detectar irregularidades em radiografias do joelho.'
+const thesis = 'No meu TCC na Unoeste, usei técnicas de visão computacional e aprendizado de máquina para detectar irregularidades em radiografias do joelho.'
 
 export const profile = {
   name:'Heitor Folim',
@@ -18,7 +18,7 @@ export const profile = {
   instagram:'htr_folim',
   email:'folim.heitor@gmail.com',
   jobs:[
-    ['DecTechnology','Trabalho no frontend e no backend de aplicações de saúde, comércio eletrônico e análise de marketing. Também ajusto os fluxos de atendimento do Smartinho para a Dr Smart.','Remoto'],
+    ['D&C Technology','Trabalho no frontend e no backend de aplicações de saúde, comércio eletrônico e análise de marketing. Também ajusto os fluxos de atendimento do Smartinho para a Dr Smart.','Remoto'],
     ['Analista de Dados de Marketing · Funada','Automatizei a extração e a organização de dados em planilhas, acompanhei equipes de vendas em rota e gerenciei propostas de patrocínio.','Presencial'],
     ['Estagiário em Desenvolvimento de Software','Na Prefeitura Municipal de Presidente Prudente, ajustei modelos de linguagem, automatizei a preparação de dados e desenvolvi interfaces responsivas.','Remoto']
   ],

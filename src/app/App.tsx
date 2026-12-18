@@ -1,4 +1,4 @@
-﻿import {useState,useEffect,useRef} from 'react'
+import {useState,useEffect,useRef} from 'react'
 import {Terminal,Folder,MessageSquare,Maximize,Minimize,CornerDownLeft} from 'lucide-react'
 import Knot from '../components/Knot'
 import Time from '../components/Time'
@@ -76,7 +76,7 @@ export default function App(){
             </div>)}
           </>}
           {page==='projetos'&&[
-            {label:'DecTechnology',items:p.decProjects},
+            {label:'D&C Technology',items:p.decProjects},
             {label:en?'Public Sector and Academic Projects':'Prefeitura e Universidade',items:p.otherProjects}
           ].map(({label,items})=><div className="collection" key={label}>
             <h4>{label} <span>/ {items.length}</span></h4>

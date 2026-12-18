@@ -12,7 +12,7 @@ export const englishProfile = {
   languages:'Portuguese (native) · English (fluent)',
   stack:{'Tools and Technologies':profile.stack['Ferramentas e Tecnologias'].map(s=>s==='Bancos relacionais'?'Relational databases':s)},
   jobs:[
-    ['DecTechnology','I build web interfaces and APIs for healthcare, e-commerce and marketing analytics applications. I also refine Smartinho’s customer support workflows for Dr Smart.','Remote'],
+    ['D&C Technology','I build web interfaces and APIs for healthcare, e-commerce and marketing analytics applications. I also refine Smartinho’s customer support workflows for Dr Smart.','Remote'],
     ['Marketing Data Analyst · Funada','I automated data extraction and organization in spreadsheets, accompanied sales reps on customer visits and managed sponsorship proposals.','On-site'],
     ['Software Development Intern','I worked on a chatbot for the City of Presidente Prudente. I configured language models, automated data preparation and built responsive interfaces.','Remote']
   ],
