@@ -70,7 +70,7 @@ function App(){
           </>}
           {page==='projetos'&&[
             {label:'DecTechnology',items:p.decProjects},
-            {label:en?'City Government and University':'Prefeitura e Universidade',items:p.otherProjects}
+            {label:en?'Public Sector and Academic Projects':'Prefeitura e Universidade',items:p.otherProjects}
           ].map(({label,items})=><div className="collection" key={label}>
             <h4>{label} <span>/ {items.length}</span></h4>
             <div className="entries">{items.map(([title,desc,tech,repo])=>
