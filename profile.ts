@@ -38,7 +38,7 @@ export const profile = {
     ['Extração de contornos','Implementei um algoritmo que percorre as bordas de objetos em imagens em preto e branco para traçar seus contornos.','C# · Visão computacional','Extracao-de-Contornos'],
     ['Sistema de Mensagens','Desenvolvi um sistema com menus para administradores e usuários, cadastro de servidores e envio de mensagens.','C++ · Persistência em arquivos','SistemaMensagens'],
     ['Robô de Varredura','Simulei um robô que explora um mapa em busca de prêmios. Usei uma pilha para registrar o percurso e marquei as posições visitadas.','C++ · Pilhas · Matrizes','RoboVarredura'],
-    ['Editor de Texto','Criei um editor em C para abrir, editar e salvar arquivos de texto. Usei listas encadeadas para organizar o conteúdo e incluí opções de formatação de parágrafos.','C · Listas encadeadas','Editor-de-Texto'],
+    ['Editor de Texto','Criei um editor em C para abrir, editar e salvar arquivos de texto. Usei listas encadeadas para organizar o conteúdo e incluí opções de formatação de parágrafos.','C · Listas encadeadas · Listas Generalizadas','Editor-de-Texto'],
     ['Árvore de Huffman','Na disciplina de Estruturas de Dados II, usei uma lista encadeada ordenada para construir uma árvore de Huffman a partir da frequência dos símbolos de um texto.','C++ · Estruturas de dados','Huffman-Tree']
   ]
 }

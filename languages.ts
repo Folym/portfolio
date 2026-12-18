@@ -50,7 +50,7 @@ export const englishProfile = {
     ['Contour Tracing','I implemented a contour-following algorithm to trace object boundaries in black-and-white images.','C# · Computer vision','Extracao-de-Contornos'],
     ['Messaging System','I built a messaging system with separate menus for administrators and users, server registration and message delivery.','C++ · File storage','SistemaMensagens'],
     ['Robot Traversal Simulation','I simulated a robot exploring a grid in search of rewards. I used a stack to track its path and marked each visited position.','C++ · Stacks · Arrays','RoboVarredura'],
-    ['Text Editor','I built a text editor in C to open, edit and save text files. I used linked lists to organize the text and added paragraph formatting options.','C · Linked lists','Editor-de-Texto'],
+    ['Text Editor','I built a text editor in C to open, edit and save text files. I used linked lists to organize the text and added paragraph formatting options.','C · Linked lists · Generalized lists','Editor-de-Texto'],
     ['Huffman Tree','In Data Structures II, I used a sorted linked list to build a Huffman tree from the frequency of symbols in a text.','C++ · Data structures','Huffman-Tree']
   ]
 }
