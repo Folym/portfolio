@@ -44,6 +44,10 @@ export const englishProfile = {
   ],
   otherProjects:[
     ['AI Assistant for Public Services','I helped build an assistant that answers questions about public services using official documents from the City of Presidente Prudente.','Python · Flask · Llama 2 · LangChain · SQL'],
-    ['Knee X-ray Analysis',thesis,'Computer vision · Machine learning']
+    ['Knee X-ray Analysis',thesis,'Computer vision · Machine learning'],
+    ['Image Processing','I implemented image filters in C# both with and without direct access to image memory.','C# · Image processing','ProcessamentoImagens'],
+    ['Morphological Operators','I applied dilation, erosion, opening and closing to modify shapes in images.','C# · Mathematical morphology','Operadores-Morfologicos'],
+    ['Contour Tracing','I implemented a contour-following algorithm to trace object boundaries in black-and-white images.','C# · Computer vision','Extracao-de-Contornos'],
+    ['Huffman Tree','In Data Structures II, I used a sorted linked list to build a Huffman tree from the frequency of symbols in a text.','C++ · Data structures','Huffman-Tree']
   ]
 }

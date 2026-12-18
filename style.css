@@ -99,3 +99,4 @@ h3{font-size:clamp(29px,5vw,44px)}
 .language button{padding:7px 11px;font-size:12px;border-radius:4px}
 .language button[aria-pressed=true]{background:var(--o);color:#15100c;font-weight:bold}
 @media(max-width:540px){header{gap:10px}.status{display:none}.language button{padding:9px 12px}}
+.project .source{align-self:flex-start;margin-top:12px;font-size:13px;text-underline-offset:4px}

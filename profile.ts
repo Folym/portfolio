@@ -32,7 +32,11 @@ export const profile = {
   ],
   otherProjects:[
     ['Agente de IA para atendimento ao cidadão','Ajudei a desenvolver um assistente que consulta a documentação oficial da Prefeitura de Presidente Prudente para responder a dúvidas sobre serviços públicos.','Python · Flask · Llama 2 · LangChain · SQL'],
-    ['Análise de radiografias do joelho',thesis,'Visão computacional · Aprendizado de máquina']
+    ['Análise de radiografias do joelho',thesis,'Visão computacional · Aprendizado de máquina'],
+    ['Processamento de imagens','Implementei filtros em C# de duas formas, com e sem acesso direto à memória da imagem.','C# · Processamento de imagens','ProcessamentoImagens'],
+    ['Operadores morfológicos','Apliquei dilatação, erosão, abertura e fechamento para modificar as formas presentes nas imagens.','C# · Morfologia matemática','Operadores-Morfologicos'],
+    ['Extração de contornos','Implementei um algoritmo que percorre as bordas de objetos em imagens em preto e branco para traçar seus contornos.','C# · Visão computacional','Extracao-de-Contornos'],
+    ['Árvore de Huffman','Na disciplina de Estruturas de Dados II, usei uma lista encadeada ordenada para construir uma árvore de Huffman a partir da frequência dos símbolos de um texto.','C++ · Estruturas de dados','Huffman-Tree']
   ]
 }
 

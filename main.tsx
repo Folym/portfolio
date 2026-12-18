@@ -73,8 +73,10 @@ function App(){
             {label:en?'City Government and University':'Prefeitura e Universidade',items:p.otherProjects}
           ].map(({label,items})=><div className="collection" key={label}>
             <h4>{label} <span>/ {items.length}</span></h4>
-            <div className="entries">{items.map(([title,desc,tech])=>
-              <div className="project" key={title}>{title}<small>{desc}</small><span>{tech}</span></div>
+            <div className="entries">{items.map(([title,desc,tech,repo])=>
+              <div className="project" key={title}>{title}<small>{desc}</small><span>{tech}</span>
+                {repo&&<a className="source" href={`${p.github}/${repo}`} target="_blank" rel="noopener noreferrer" aria-label={`GitHub · ${title}`}>{en?"View on GitHub":"Ver no GitHub"} ↗</a>}
+              </div>
             )}</div>
           </div>)}
           {page==='contato'&&<div className="contacts">
