@@ -26,10 +26,11 @@ function points(piece:Piece){
 function fits(board:number[][],piece:Piece){
   return points(piece).every(([x,y])=>board[y]?.[x]===0)
 }
+export function grounded(g:Game){return !fits(g.board,{...g.active,y:g.active.y+1})}
 function paint(board:number[][],piece:Piece,value:number){
   for(const [x,y] of points(piece)) board[y][x]=value
 }
-function landing(game:Game){
+export function landing(game:Game){
   const p={...game.active}
   while(fits(game.board,{...p,y:p.y+1})) p.y++
   return p
