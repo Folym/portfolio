@@ -45,3 +45,12 @@ test('seven unique tetrominoes rotate through four turns',()=>{
   }
   assert.equal(seen.size,19)
 })
+test('10 by 20 board preserves each piece color after landing',()=>{
+  for(const [id,cells] of shapes.entries()){
+    const g={...start(),active:{cells,id,x:3,y:0}}
+    assert.equal(g.board.length,20)
+    assert.ok(g.board.every(row=>row.length===10))
+    assert.equal(display(g).flat().filter(v=>v===id+1).length,4)
+    assert.equal(move(g,'drop').board.flat().filter(v=>v===id+1).length,4)
+  }
+})

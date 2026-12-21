@@ -1,4 +1,4 @@
-﻿export const width=9, height=15
+﻿export const width=10, height=20
 export const shapes=[
   ['1111'],       // I
   ['11','11'],    // O

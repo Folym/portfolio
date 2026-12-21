@@ -1,6 +1,6 @@
-import {useEffect,useRef,useState} from 'react'
+﻿import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,ArrowDown,RotateCw,ChevronsDown,X} from 'lucide-react'
-import {start,move,display,type Move} from './blocks'
+import {start,move,display,width,type Move} from './blocks'
 
 
 const keys:Record<string,Move>={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'rotate',' ':'drop'}
@@ -47,12 +47,12 @@ export default function BlocksDialog({en,close}:{en:boolean,close:()=>void}){
     }}>
     <div className="gameTitle"><strong>❯ STACK SHIFT</strong><button onClick={close} aria-label={en?'Close':'Fechar'}><X size={19}/></button></div>
     <div className="play">
-      <div className="matrix" aria-hidden="true">{display(game).flat().map((n,i)=><div key={i} data-tone={n>0?n%4:n===0?'blank':'ghost'}/>)}
+      <div className="matrix" style={{gridTemplateColumns:`repeat(${width},var(--unit))`}} aria-hidden="true">{display(game).flat().map((n,i)=><div key={i} data-tone={n>0?n:n===0?'blank':'ghost'}/>)}
         {stopped&&<div className="shade">{game.over?(en?'Game over':'Fim de jogo'):(en?'Paused':'Pausado')}</div>}
       </div>
       <div className="stats">
         {en?'NEXT':'PRÓXIMA'}
-        <div className="preview">{game.next.cells.map((line,y)=><div key={y}>{[...line].map((bit,x)=><div key={x} data-tone={bit==='1'?(game.next.id+1)%4:'blank'}/>)}</div>)}</div>
+        <div className="preview">{game.next.cells.map((line,y)=><div key={y}>{[...line].map((bit,x)=><div key={x} data-tone={bit==='1'?game.next.id+1:'blank'}/>)}</div>)}</div>
         {en?'SCORE':'PONTOS'}<output>{game.score}</output>
         {en?'LINES':'LINHAS'}<output>{game.lines}</output>
         {en?'LEVEL':'NÍVEL'}<output>{level}</output>
