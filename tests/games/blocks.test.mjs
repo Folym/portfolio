@@ -54,3 +54,17 @@ test('10 by 20 board preserves each piece color after landing',()=>{
     assert.equal(move(g,'drop').board.flat().filter(v=>v===id+1).length,4)
   }
 })
+test('each bag contains all seven pieces and previews survive refills',()=>{
+  let game=start()
+  const empty=game.board
+  for(let round=0;round<100;round++){
+    const ids=[]
+    for(let i=0;i<7;i++){
+      ids.push(game.active.id)
+      const preview=game.next
+      game=move({...game,board:empty},'drop')
+      assert.equal(game.active,preview)
+    }
+    assert.deepEqual(ids.sort(),[0,1,2,3,4,5,6])
+  }
+})

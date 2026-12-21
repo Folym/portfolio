@@ -9,16 +9,26 @@ export const shapes=[
   ['001','111']   // L
 ]
 export type Piece={cells:string[],x:number,y:number,id:number}
-export type Game={board:number[][],active:Piece,next:Piece,score:number,lines:number,combo:number,over:boolean}
+export type Game={board:number[][],active:Piece,next:Piece,bag:readonly number[],score:number,lines:number,combo:number,over:boolean}
 export type Move='left'|'right'|'rotate'|'down'|'drop'
-function spawn():Piece {
-  const id=Math.floor(Math.random()*shapes.length)
+function shuffleBag(){
+  const bag=shapes.map((_,id)=>id)
+  for(let i=bag.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1))
+    const temp=bag[i]
+    bag[i]=bag[j]
+    bag[j]=temp
+  }
+  return bag
+}
+function spawn(id:number):Piece {
   const cells=shapes[id]
   return {cells,id,x:Math.floor((width-cells[0].length)/2),y:0}
 }
 const row=()=>Array<number>(width).fill(0)
 export function start():Game{
-  return {board:Array.from({length:height},row),active:spawn(),next:spawn(),score:0,lines:0,combo:0,over:false}
+  const [first,second,...bag]=shuffleBag()
+  return {board:Array.from({length:height},row),active:spawn(first),next:spawn(second),bag,score:0,lines:0,combo:0,over:false}
 }
 function points(piece:Piece){
   return piece.cells.flatMap((line,y)=>[...line].flatMap((bit,x)=>bit==='1'?[[piece.x+x,piece.y+y]]:[]))
@@ -66,6 +76,7 @@ export function move(game:Game,action:Move):Game{
   const cleared=height-remaining.length
   const combo=cleared?game.combo+1:0
   const updated=[...Array.from({length:cleared},row),...remaining]
-  return {board:updated,active:next,next:spawn(),combo,over:!fits(updated,next),
+  const [id,...bag]=game.bag.length?game.bag:shuffleBag()
+  return {board:updated,active:next,next:spawn(id),bag,combo,over:!fits(updated,next),
     score:game.score+100*cleared*cleared*combo,lines:game.lines+cleared}
 }
